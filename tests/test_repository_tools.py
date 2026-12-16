@@ -216,7 +216,8 @@ class RepositoryInventoryTests(unittest.TestCase):
         self.assertEqual(len(EXPECTED_SKILLS), inventory["claude_app"]["skill_count"])
         self.assertEqual({"reviewer", "verifier"}, {item["name"] for item in inventory["agents"]})
         self.assertEqual([], inventory["local_mcps"])
-        self.assertEqual(13, len(inventory["scripts"]))
+        self.assertEqual(14, len(inventory["scripts"]))
+        self.assertIn("scripts/action-mode-hook.py", {item["path"] for item in inventory["scripts"]})
         self.assertEqual(
             [
                 "docs/tools/context7.md",
