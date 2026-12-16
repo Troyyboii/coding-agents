@@ -699,7 +699,7 @@
         {
           "id": "action-mode-direct-1",
           "kind": "direct",
-          "prompt": "Use action-mode for this response.",
+          "prompt": "Turn on action mode. Give me the next command to see which files I changed in Git.",
           "expected_skill": "action-mode",
           "expected_behavior": "Lead with the immediately executable action and keep the response action-first."
         },

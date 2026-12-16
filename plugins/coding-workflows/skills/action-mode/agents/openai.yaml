@@ -1,7 +1,7 @@
 interface:
   display_name: "Action Mode"
   short_description: "Action-first output that is easy to execute"
-  default_prompt: "Use $action-mode to make this response action-first and easy to execute."
+  default_prompt: "Turn on $action-mode for this session. Read the full SKILL.md before confirming activation."
 
 policy:
   allow_implicit_invocation: true

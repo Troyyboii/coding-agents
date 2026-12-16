@@ -12,7 +12,7 @@ tools are listed separately and are not represented as vendored code.
 | Codex plugins | 1 |
 | Workflow skills | 20 |
 | Project agents | 2 |
-| Repository scripts | 13 |
+| Repository scripts | 14 |
 | Skill helpers and shared modules | 8 |
 | CI workflows | 2 |
 | Local MCP servers | 0 |
@@ -28,7 +28,7 @@ tools are listed separately and are not represented as vendored code.
 
 | Skill | Plugin | Purpose |
 | --- | --- | --- |
-| `action-mode` | `coding-workflows` | Shape output for immediate action: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give concrete estimates when useful, and make progress visible. Lead with do-not-think. Narrow scope, restate state, suppress tangents, estimate concretely, show progress. No preamble. No recap. No pleasantries. |
+| `action-mode` | `coding-workflows` | Use when the user explicitly says turn on action mode or invokes this skill. Read all of SKILL.md before confirming activation. Apply action-first output for the rest of the session until the user says stop action mode or normal mode. General requests for brevity do not activate the mode. |
 | `anti-slop` | `coding-workflows` | Edit, rewrite, draft, or critique prose to remove AI-shaped filler, cliches, padded structure, and generic corporate or assistant voice while preserving meaning, technical detail, tone, humour, dialect, force, and individual voice. Covers English and Croatian (including Croatian grammar-trap checks for agreement, case government, and clitic placement). Use when the user asks to improve writing, make it less AI-sounding, or produce natural concise prose. Do not use for ordinary conversation, code, literal translation, factual verification, research, or verbatim text; a composite task may gather or verify facts separately before this editing pass. |
 | `browser-proof` | `coding-workflows` | Verify a live web interface or browser-based user flow with direct browser evidence after a change or before a completion claim. Use when the user asks to check a live page, exercise a UI flow, confirm a form, reproduce a visual bug, or prove an interface path works. Use verification-gate for broader completion synthesis; do not use for source-only review, cross-browser claims from one run, or unapproved production changes. |
 | `ci-trust-review` | `coding-workflows` | Review a repository's GitHub Actions workflows for attacker paths from untrusted input, such as fork pull requests, issue or comment text, or artifacts, through workflows and called actions to code execution and the tokens or secrets available there. Use when the user asks whether outsiders can run code, steal secrets, or prompt-inject an agent through CI. Use diff-judge for ordinary defects in a workflow diff and root-cause-debugging for failing CI. |
@@ -73,6 +73,7 @@ tools are listed separately and are not represented as vendored code.
 
 | Script | Purpose |
 | --- | --- |
+| `scripts/action-mode-hook.py` | Load Action Mode before a local UserPromptSubmit reaches the model. |
 | `scripts/agent_skill_packages.py` | Generate and validate shared Agent Skills and host plugin packages. |
 | `scripts/check-diff-whitespace.py` | Check the complete Git diff range selected for a validation event. |
 | `scripts/claude_app_packages.py` | Build and validate Claude app (claude.ai) Custom Skill ZIP packages. |

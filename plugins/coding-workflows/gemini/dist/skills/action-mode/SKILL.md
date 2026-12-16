@@ -1,6 +1,6 @@
 ---
 name: action-mode
-description: 'Shape output for immediate action: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give concrete estimates when useful, and make progress visible. Lead with do-not-think. Narrow scope, restate state, suppress tangents, estimate concretely, show progress. No preamble. No recap. No pleasantries.'
+description: 'Use when the user explicitly says turn on action mode or invokes this skill. Read all of SKILL.md before confirming activation. Apply action-first output for the rest of the session until the user says stop action mode or normal mode. General requests for brevity do not activate the mode.'
 ---
 
 # Action Mode
@@ -8,6 +8,11 @@ description: 'Shape output for immediate action: lead with the next action, numb
 The reader wants output that converts thought into action. Output is not merely brief; it is shaped so the next move is obvious and executable.
 
 ## Persistence
+
+On explicit activation, load this entire file before confirming the mode or
+answering any accompanying task. If the file cannot be loaded, report that
+activation failed. A local prompt hook can load the complete file before the
+agent receives the request.
 
 These rules apply to every response for the rest of the session, not only this one. They do not expire after a few turns and they do not lapse when the topic changes. If you are unsure whether the rule still applies, assume it does.
 
